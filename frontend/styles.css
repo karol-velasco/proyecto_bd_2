@@ -1,5 +1,5 @@
 /* =========================================================
-   estilos.css — Estilos para Mi Tienda
+   styles.css — Estilos para Mi Tienda
    ========================================================= */
 
 * {
@@ -25,7 +25,8 @@ body {
     padding: 0 20px;
 }
 
-/* --- Barra de Navegación (Navbar) --- */
+/* --- Barra de Navegación --- */
+
 .navbar {
     background-color: #ffffff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -38,14 +39,16 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 65px;
+    min-height: 70px;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: 700;
     text-decoration: none;
     color: #1e293b;
+    white-space: nowrap;
 }
 
 .logo strong {
@@ -54,7 +57,10 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
 .nav-links a {
@@ -69,6 +75,7 @@ body {
 }
 
 /* --- Contenido Principal --- */
+
 main {
     flex: 1;
     padding: 40px 20px;
@@ -82,6 +89,7 @@ main {
 .encabezado-principal h1 {
     font-size: 2rem;
     color: #0f172a;
+    margin-bottom: 8px;
 }
 
 .encabezado-principal p {
@@ -89,21 +97,367 @@ main {
     font-size: 1rem;
 }
 
-/* --- Layout del Panel (Formulario + Lista) --- */
+/* =========================================================
+   PÁGINA DE INICIO
+   ========================================================= */
+
+.pagina-inicio {
+    padding-top: 35px;
+}
+
+/* --- Portada Principal --- */
+
+.portada {
+    background: linear-gradient(120deg, #f5eaff, #eee0ff);
+    border-radius: 16px;
+    padding: 45px 30px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 55px;
+    overflow: hidden;
+}
+
+.portada-texto {
+    max-width: 550px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #ead6ff;
+    color: #7835bd;
+    padding: 8px 17px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.portada-texto h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    color: #21102f;
+    margin-bottom: 22px;
+}
+
+.portada-texto h1 span {
+    display: block;
+    color: #8938cb;
+}
+
+.portada-texto > p {
+    color: #70617e;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* --- Botones de la Portada --- */
+
+.botones-portada {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.btn-portada {
+    display: inline-block;
+    background-color: #8938cb;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 5px 12px rgba(137, 56, 203, 0.2);
+    transition: 0.2s;
+}
+
+.btn-portada:hover {
+    background-color: #7027ad;
+    transform: translateY(-2px);
+}
+
+.btn-portada span {
+    margin-left: 8px;
+}
+
+.btn-secundario {
+    display: inline-block;
+    color: #7835bd;
+    background-color: #ffffff;
+    border: 2px solid #8938cb;
+    padding: 11px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-secundario:hover {
+    background-color: #f4e9ff;
+}
+
+/* --- Beneficios de la Portada --- */
+
+.beneficios-portada {
+    display: flex;
+    gap: 55px;
+}
+
+.beneficios-portada strong {
+    color: #382347;
+    font-size: 0.95rem;
+}
+
+.beneficios-portada p {
+    color: #91809e;
+    font-size: 0.85rem;
+    margin-top: 3px;
+}
+
+/* --- Ilustración de la Tienda --- */
+
+.portada-ilustracion {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circulo-ilustracion {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    background: linear-gradient(135deg, #c99aef, #a45bd2);
+    border-radius: 50%;
+}
+
+.bolsa-compra {
+    position: relative;
+    z-index: 1;
+    width: 190px;
+    height: 220px;
+    background: linear-gradient(135deg, #b46be0, #8838c3);
+    border-radius: 12px 12px 20px 20px;
+    transform: rotate(5deg);
+    box-shadow: 0 15px 30px rgba(75, 30, 110, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.6rem;
+}
+
+.bolsa-compra strong {
+    font-size: 2rem;
+}
+
+.asa-bolsa {
+    position: absolute;
+    width: 75px;
+    height: 65px;
+    border: 10px solid #f4eaff;
+    border-bottom: none;
+    border-radius: 45px 45px 0 0;
+    top: -55px;
+}
+
+.icono-bolsa {
+    font-size: 2.5rem;
+    margin-top: 12px;
+}
+
+.tarjeta-regalo {
+    position: absolute;
+    z-index: 2;
+    bottom: 75px;
+    left: 5%;
+    background-color: #f5eaff;
+    width: 95px;
+    height: 90px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    transform: rotate(-8deg);
+    box-shadow: 0 8px 20px rgba(75, 30, 110, 0.15);
+}
+
+.tarjeta-corazon {
+    position: absolute;
+    z-index: 2;
+    right: 2%;
+    bottom: 90px;
+    background: linear-gradient(135deg, #a45bd2, #8538bd);
+    width: 85px;
+    height: 90px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 3rem;
+    transform: rotate(10deg);
+    box-shadow: 0 8px 20px rgba(75, 30, 110, 0.15);
+}
+
+.mensaje-flotante {
+    position: absolute;
+    z-index: 3;
+    bottom: 5px;
+    right: 0;
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 8px 25px rgba(75, 30, 110, 0.12);
+}
+
+.mensaje-flotante > span {
+    font-size: 1.8rem;
+}
+
+.mensaje-flotante strong {
+    display: block;
+    font-size: 0.8rem;
+    color: #30213c;
+}
+
+.mensaje-flotante small {
+    display: block;
+    color: #91809e;
+    font-size: 0.75rem;
+}
+
+/* --- Secciones Informativas --- */
+
+.seccion-informativa {
+    margin-bottom: 55px;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-seccion h2 {
+    color: #30213c;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.encabezado-seccion p {
+    color: #7f648b;
+    font-size: 0.95rem;
+}
+
+.tarjeta-informativa {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-informativa h3 {
+    color: #8e54ad;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.tarjeta-informativa p {
+    color: #64748b;
+    line-height: 1.9;
+}
+
+/* --- Tarjetas de Ventajas --- */
+
+.tarjetas-ventajas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta-ventaja {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s;
+}
+
+.tarjeta-ventaja:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-ventaja span {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.tarjeta-ventaja h3 {
+    color: #5e1dd8;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.tarjeta-ventaja p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* --- Invitación a Explorar --- */
+
+.invitacion {
+    background-color: #eee3f5;
+    padding: 40px 25px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.invitacion h2 {
+    color: #30213c;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.invitacion p {
+    color: #7f648b;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   PÁGINAS DE PRODUCTOS Y CONTACTO
+   ========================================================= */
+
+/* --- Panel de Formularios y Listas --- */
+
 .panel-tienda {
     display: grid;
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: 360px minmax(0, 1fr);
     gap: 25px;
     align-items: start;
     margin-bottom: 35px;
 }
 
-/* Tarjeta contenedora blanca */
+/* --- Tarjetas --- */
+
 .tarjeta {
     background-color: #ffffff;
     border-radius: 12px;
     padding: 25px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    min-width: 0;
 }
 
 .tarjeta h2 {
@@ -114,7 +468,8 @@ main {
     padding-bottom: 8px;
 }
 
-/* --- Formulario --- */
+/* --- Formularios --- */
+
 form {
     display: flex;
     flex-direction: column;
@@ -125,6 +480,7 @@ form {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
 label {
@@ -135,6 +491,8 @@ label {
 
 input,
 textarea {
+    width: 100%;
+    max-width: 100%;
     font-family: inherit;
     font-size: 0.95rem;
     padding: 10px 12px;
@@ -144,13 +502,59 @@ textarea {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input:focus,
-textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+.input-archivo {
+    padding: 8px;
+    background-color: #f8fafc;
 }
 
-/* Botones */
+.ayuda-campo {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #a66ace;
+    box-shadow: 0 0 0 3px rgba(166, 106, 206, 0.15);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.vista-previa-contenedor {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+}
+
+#vistaPreviaImagen {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+#textoVistaPrevia {
+    font-size: 0.8rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* --- Botones de Formularios --- */
+
 .btn {
     padding: 12px;
     font-family: inherit;
@@ -166,6 +570,11 @@ textarea:focus {
     transform: scale(0.98);
 }
 
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .acciones-form {
     display: flex;
     gap: 10px;
@@ -173,12 +582,12 @@ textarea:focus {
 
 .btn-guardar {
     flex: 1;
-    background-color: #5e1dd8;
+    background-color: #8e54ad;
     color: #ffffff;
 }
 
 .btn-guardar:hover {
-    background-color: #5e1dd8;
+    background-color: #74418f;
 }
 
 .btn-cancelar {
@@ -201,11 +610,13 @@ textarea:focus {
     background-color: #334155;
 }
 
-/* --- Tarjetas de Producto --- */
+/* --- Lista de Productos y Mensajes --- */
+
 .lista-productos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 15px;
+    min-width: 0;
 }
 
 .producto {
@@ -217,6 +628,32 @@ textarea:focus {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.producto-imagen-box {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.producto-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.producto-cuerpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 10px;
+    min-width: 0;
 }
 
 .producto h3 {
@@ -235,20 +672,36 @@ textarea:focus {
     font-size: 1.1rem !important;
 }
 
+/* --- Tarjetas de Mensajes --- */
+
+#listaMensajes .producto h3 span {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* --- Acciones de Productos y Mensajes --- */
+
 .acciones {
     display: flex;
     gap: 8px;
+    margin-top: 6px;
 }
 
-.acciones button {
-    flex: 1;
-    padding: 8px;
+.acciones button,
+#listaMensajes .btn-eliminar {
+    padding: 8px 14px;
+    font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.2s;
+}
+
+.acciones button {
+    flex: 1;
 }
 
 .btn-editar {
@@ -260,53 +713,297 @@ textarea:focus {
     background-color: #cbd5e1;
 }
 
-.btn-eliminar {
+.btn-eliminar,
+#listaMensajes .btn-eliminar {
     background-color: #fee2e2;
     color: #dc2626;
 }
 
-.btn-eliminar:hover {
+.btn-eliminar:hover,
+#listaMensajes .btn-eliminar:hover {
     background-color: #fca5a5;
 }
 
-/* --- Sección Contacto --- */
-.seccion-contacto {
-    margin-top: 10px;
+/* =========================================================
+   PÁGINA DE RESEÑAS
+   ========================================================= */
+
+.resumen-resenas {
+    background: linear-gradient(135deg, #eee3f5, #f5edf9);
+    border-radius: 16px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 45px;
 }
 
-.subtitulo-contacto {
+.calificacion-general {
+    text-align: center;
+    border-right: 1px solid #d8c4e5;
+    padding-right: 20px;
+}
+
+.calificacion-general h2 {
+    font-size: 3.5rem;
+    color: #8e54ad;
+    line-height: 1.2;
+}
+
+.calificacion-general p {
+    color: #7f648b;
+    font-size: 0.9rem;
+}
+
+.estrellas {
+    color: #f0a629 !important;
+    letter-spacing: 3px;
+    font-size: 1.1rem !important;
+}
+
+.resumen-texto h2 {
+    color: #30213c;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.resumen-texto p {
+    color: #6b5877;
+    font-size: 0.95rem;
+}
+
+.seccion-resenas {
+    margin-bottom: 45px;
+}
+
+.tarjetas-resenas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta-resena {
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee5f3;
+}
+
+.resena-superior {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.avatar-resena {
+    width: 48px;
+    height: 48px;
+    background-color: #eee3f5;
+    color: #8e54ad;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.resena-superior h3 {
+    color: #30213c;
+    font-size: 1rem;
+}
+
+.texto-resena {
     color: #64748b;
     font-size: 0.9rem;
+    line-height: 1.8;
     margin-bottom: 15px;
 }
 
-.fila-contacto {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+.fecha-resena {
+    color: #a083b0;
+    font-size: 0.8rem;
+    font-weight: 500;
 }
 
-/* --- Pie de Página (Footer) --- */
+/* =========================================================
+   PIE DE PÁGINA
+   ========================================================= */
+
 .footer {
     background-color: #8266b8;
-    color: #000000;
+    color: #ffffff;
     padding: 20px 0;
     margin-top: auto;
     text-align: center;
     font-size: 0.9rem;
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
+.footer-contenido p {
+    margin: 0;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .portada {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .portada-texto {
+        margin: 0 auto;
+    }
+
+    .botones-portada {
+        justify-content: center;
+    }
+
+    .beneficios-portada {
+        justify-content: center;
+        text-align: left;
+    }
+
     .panel-tienda {
         grid-template-columns: 1fr;
     }
 
-    .fila-contacto {
-        grid-template-columns: 1fr;
+    .tarjetas-ventajas,
+    .tarjetas-resenas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .nav-contenido {
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 10px;
     }
 
     .nav-links {
-        display: none;
+        width: 100%;
+        gap: 10px 16px;
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+
+    main {
+        padding: 25px 0;
+    }
+
+    .encabezado-principal h1 {
+        font-size: 1.6rem;
+    }
+
+    .portada {
+        grid-template-columns: 1fr;
+        padding: 30px 15px;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .portada-texto h1 {
+        font-size: 2rem;
+    }
+
+    .portada-texto > p {
+        font-size: 0.9rem;
+    }
+
+    .botones-portada {
+        justify-content: center;
+    }
+
+    .beneficios-portada {
+        justify-content: center;
+        gap: 30px;
+        text-align: left;
+    }
+
+    .portada-ilustracion {
+        min-height: 340px;
+    }
+
+    .circulo-ilustracion {
+        width: 250px;
+        height: 250px;
+    }
+
+    .bolsa-compra {
+        width: 155px;
+        height: 185px;
+    }
+
+    .tarjeta-regalo {
+        left: 0;
+        bottom: 65px;
+        width: 75px;
+        height: 75px;
+        font-size: 2.3rem;
+    }
+
+    .tarjeta-corazon {
+        right: 0;
+        bottom: 75px;
+        width: 70px;
+        height: 75px;
+        font-size: 2.5rem;
+    }
+
+    .mensaje-flotante {
+        right: 0;
+        left: 0;
+        margin: auto;
+        width: fit-content;
+        padding: 12px;
+    }
+
+    .mensaje-flotante strong {
+        font-size: 0.7rem;
+    }
+
+    .mensaje-flotante small {
+        font-size: 0.65rem;
+    }
+
+    .tarjetas-ventajas,
+    .tarjetas-resenas {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen-resenas {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .calificacion-general {
+        border-right: none;
+        border-bottom: 1px solid #d8c4e5;
+        padding-right: 0;
+        padding-bottom: 20px;
+    }
+
+    .tarjeta {
+        padding: 18px;
+    }
+
+    .lista-productos {
+        grid-template-columns: 1fr;
+    }
+
+    .invitacion h2 {
+        font-size: 1.3rem;
     }
 }

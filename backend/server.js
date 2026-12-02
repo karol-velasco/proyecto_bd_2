@@ -3,7 +3,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const cors = require("cors");
 const conexion = require("./db");
-
+const {subirImagenCloudinary} = require("./cloudinary");
 const app = express();
 
 const whitelist = [
@@ -33,8 +33,25 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json());
+app.use(express.json({limit: "10mb"}));
 
+conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'",
+  (err, resultados)=> {
+    if (!err && Array.isArray(resultados) && resultados.length === 0) {
+      conexion.query(
+        "ALTER TABLE productos ADD COLUMN imagen_url VARCHAR(500) DEFAULT NULL",
+        (errAlter) => {
+          if (!errAlter) {
+            console.log("Columna 'imagen_url' verificada/agregada en la tabla 'productos'");
+          }
+        }
+      );
+    }
+  });
+
+
+
+//Ruta de prueba
 app.get("/", (req, res) => {
   res.send("Servidor funcionando correctamente");
 });
@@ -51,15 +68,22 @@ app.get("/productos", (req, res) => {
   });
 });
 
-app.post("/productos", (req, res) => {
-  const { nombre, precio, stock } = req.body;
+app.post("/productos", async(req, res) => {
+  try {
+  const { nombre, precio, stock, imagenBase64, imagen_url } = req.body;
+  let urlImagenFinal = imagen_url || null
+
+  //Si el usuario selecciono un archivo de imagen, la subimos a cloudinary
+  if(imagenBase64){
+    urlImagenFinal = await subirImagenCloudinary(imagenBase64);
+  }
 
   if (!nombre || precio === undefined || stock === undefined) {
     return res.status(400).json({ mensaje: "Nombre, precio y stock son obligatorios" });
   }
 
-  const sql = "INSERT INTO productos (nombre, precio, stock) VALUES (?, ?, ?)";
-  const valores = [nombre, precio, stock];
+  const sql = "INSERT INTO productos (nombre, precio, stock, imagen_url) VALUES (?, ?, ?, ?)";
+  const valores = [nombre, precio, stock, urlImagenFinal];
 
   conexion.query(sql, valores, (error, resultado) => {
     if (error) {
@@ -72,31 +96,53 @@ app.post("/productos", (req, res) => {
       id: resultado.insertId,
     });
   });
+  } catch(error) {
+    console.error("Error al subir imagen o crear producto", error.message);
+    res.status(500).json({
+      mensaje: error.message || "Error al subir la imagen a Cloudinary",
+    });
+  }
 });
 
-app.put("/productos/:id", (req, res) => {
-  const id = req.params.id;
-  const { nombre, precio, stock } = req.body;
+app.put("/productos/:id", async(req, res) => {
+  try{
+    const id = req.params.id;
+    const { nombre, precio, stock, imagenBase64, imagen_url } = req.body;
+    let urlImagenFinal = imagen_url || null;
 
-  if (!nombre || precio === undefined || stock === undefined) {
-    return res.status(400).json({ mensaje: "Nombre, precio y stock son obligatorios" });
+    //Si el usuario escogio una nueva imagen al editar, la subimos a Cloudinary y reemplzamos el enlace
+    if(imagenBase64){
+      urlImagenFinal = await subirImagenCloudinary(imagenBase64)
+    }
+
+    if (!nombre || precio === undefined || stock === undefined) {
+      return res.status(400).json({ mensaje: "Nombre, precio y stock son obligatorios" });
+    }
+
+    const sql = "UPDATE productos SET nombre = ?, precio = ?, stock = ? , imagen_url = COALESCE(?, imagen_url) WHERE id = ?";
+    const valores = [nombre, precio, stock, urlImagenFinal, id];
+
+    conexion.query(sql, valores, (error, resultado) => {
+      if (error) {
+        console.error("Error al actualizar producto:", error);
+        return res.status(500).json({ mensaje: "Error al actualizar el producto" });
+      }
+
+      if (resultado.affectedRows === 0) {
+        return res.status(404).json({ mensaje: "Producto no encontrado" });
+      }
+
+      res.json({ 
+        mensaje: "Producto actualizado correctamente",
+        imagen_url: urlImagenFinal,
+      });
+    });
+  }catch(error){
+    console.error("Error al actualizar producto o imagen", error.message);
+    res.status(500).json({
+      mensaje: error.message || "Error al actualizar la imagen en Cloudinary"
+    });
   }
-
-  const sql = "UPDATE productos SET nombre = ?, precio = ?, stock = ? WHERE id = ?";
-  const valores = [nombre, precio, stock, id];
-
-  conexion.query(sql, valores, (error, resultado) => {
-    if (error) {
-      console.error("Error al actualizar producto:", error);
-      return res.status(500).json({ mensaje: "Error al actualizar el producto" });
-    }
-
-    if (resultado.affectedRows === 0) {
-      return res.status(404).json({ mensaje: "Producto no encontrado" });
-    }
-
-    res.json({ mensaje: "Producto actualizado correctamente" });
-  });
 });
 
 app.delete("/productos/:id", (req, res) => {
