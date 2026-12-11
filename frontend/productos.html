@@ -24,7 +24,7 @@
 
       <nav class="nav-links">
         <a href="index.html">Inicio</a>
-        <a href="productos.html">Productos</a>
+        <a href="productos.html" class="activo">Productos</a>
         <a href="resenas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
@@ -35,6 +35,7 @@
   <main class="contenedor">
 
     <div class="encabezado-principal">
+      <span class="etiqueta-suave">📦 CATÁLOGO E INVENTARIO</span>
       <h1>Nuestros Productos</h1>
       <p>Administra y consulta los productos disponibles en nuestra tienda.</p>
     </div>
@@ -90,7 +91,10 @@
 
       <!-- LISTA DE PRODUCTOS -->
       <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
+        <div class="tarjeta-header-linea">
+          <h2>Lista de Productos</h2>
+          <span class="badge-seccion">Catálogo activo</span>
+        </div>
 
         <div id="listaProductos" class="lista-productos">
           <!-- Los productos se cargan desde app.js -->

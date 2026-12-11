@@ -26,7 +26,7 @@
         <a href="index.html">Inicio</a>
         <a href="productos.html">Productos</a>
         <a href="resenas.html">Reseñas</a>
-        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html" class="activo">Contacto</a>
       </nav>
     </div>
   </header>
@@ -35,9 +35,36 @@
   <main class="contenedor">
 
     <div class="encabezado-principal">
+      <span class="etiqueta-suave">💬 ATENCIÓN DIRECTA</span>
       <h1>Contacto</h1>
       <p>Estamos aquí para resolver tus dudas y recibir tus mensajes.</p>
     </div>
+
+    <section class="grid-info-contacto">
+      <article class="tarjeta-info-contacto">
+        <span>⚡</span>
+        <div>
+          <h3>Respuesta rápida</h3>
+          <p>Atendemos tus consultas en menos de 24 horas hábiles.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta-info-contacto">
+        <span>🕒</span>
+        <div>
+          <h3>Horario de atención</h3>
+          <p>Lunes a sábado de 8:00 a.m. a 6:00 p.m.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta-info-contacto">
+        <span>🛡️</span>
+        <div>
+          <h3>Soporte garantizado</h3>
+          <p>Asesoría sobre productos, envíos y garantías.</p>
+        </div>
+      </article>
+    </section>
 
     <div class="panel-tienda">
 
@@ -80,7 +107,10 @@
 
       <!-- BANDEJA DE MENSAJES -->
       <section class="tarjeta" id="mensajes">
-        <h2>Lista de Mensajes</h2>
+        <div class="tarjeta-header-linea">
+          <h2>Lista de Mensajes</h2>
+          <span class="badge-seccion">Bandeja</span>
+        </div>
 
         <div id="listaMensajes" class="lista-productos">
           <!-- Los mensajes se cargan desde app.js -->
