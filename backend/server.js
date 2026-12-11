@@ -316,3 +316,9 @@ app.delete("/resenas/:id", async (req, res) => {
     res.status(500).json({ mensaje: "Error al eliminar la reseña" });
   }
 });
+
+// Iniciar servidor en el puerto 3000
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+});
